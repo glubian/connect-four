@@ -15,3 +15,7 @@ export const DOH_URLS = [
   "https://dns.google/resolve",
   "https://cloudflare-dns.com/dns-query",
 ] as const;
+
+export const PERSONAL_WEBSITE_URL = "https://glubian.dev";
+
+export const PROJECT_REPO_URL = "https://github.com/glubian/connect-four";

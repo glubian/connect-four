@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { FocusTrap } from "focus-trap-vue";
 import { computed, onUnmounted, ref, watch, type Ref } from "vue";
+import { useI18n } from "vue-i18n";
 import AppDialog from "./components/AppDialog.vue";
 import AppHeader from "./components/AppHeader.vue";
 import AppPanel from "./components/AppPanel.vue";
@@ -21,6 +22,10 @@ import {
 } from "./layout";
 import { layoutStore } from "./layout-store";
 import { PlayerSelection, store } from "./store";
+import { PERSONAL_WEBSITE_URL, PROJECT_REPO_URL } from "./urls";
+import { AUTHOR, YEAR } from "./copyright";
+
+const { locale } = useI18n();
 
 const headerStyle = computed(() => {
   const { lobby } = store;
@@ -164,7 +169,12 @@ function onSlideAnimationEvent() {
   </main>
 
   <footer class="small" :style="headerStyle" v-show="showHeaderAndFooter">
-    <a href="https://github.com/glubian/connect-four" target="_blank">{{
+    <span class="personal-page-link">
+      <span>©</span>
+      <a :href="PERSONAL_WEBSITE_URL + '/' + locale" target="_blank">{{ AUTHOR }}</a>
+      <span>{{ YEAR }}</span>
+    </span>
+    <a :href="PROJECT_REPO_URL" target="_blank">{{
       $t("page.links.github")
     }}</a>
   </footer>
@@ -256,6 +266,15 @@ footer {
   }
 
   transition: opacity 180ms ease-in-out;
+}
+
+.personal-page-link,
+.personal-page-link * {
+  color: var(--c0-text-tertiary);
+}
+
+.personal-page-link :not(:first-child) {
+  margin-left: 4px;
 }
 
 .main-enter-active,
