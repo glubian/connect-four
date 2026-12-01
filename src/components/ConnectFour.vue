@@ -120,9 +120,9 @@ watch(gameUIStore, () => {
     />
     <ConnectFourInput
       :disabled="isDisabled"
-      @update:chip-visible="(v) => (chipVisible = v)"
-      @update:hint-shown="(v) => (hintShown = v)"
-      @update-focus-visible="(v) => (showFocusRing = v)"
+      @update:chip-visible="(v: boolean) => (chipVisible = v)"
+      @update:hint-shown="(v: boolean) => (hintShown = v)"
+      @update-focus-visible="(v: boolean) => (showFocusRing = v)"
     />
     <ConnectFourResult :matches="gameMatches" />
     <div class="focus-ring" :style="focusRingStyle"></div>
