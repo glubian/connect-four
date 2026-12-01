@@ -15,55 +15,36 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [24]
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
 
-      - name: Setup Node
-        uses: actions/setup-node@v3
+      - name: Install pnpm and Node
+        uses: pnpm/setup@v3.2.0
         with:
-          node-version: "16"
-
-      - name: Install pnpm
-        uses: pnpm/action-setup@v2
-        with:
-          version: 8
-          run_install: false
+          runtime: node@${{ matrix.node-version }}
+          cache: true
 
       - name: Setup Pages
-        uses: actions/configure-pages@v3
-
-      - name: Get pnpm store directory
-        id: pnpm-cache
-        shell: bash
-        run: |
-          echo "STORE_PATH=$(pnpm store path)" >> $GITHUB_OUTPUT
-
-      - name: Setup pnpm cache
-        uses: actions/cache@v3
-        with:
-          path: ${{ steps.pnpm-cache.outputs.STORE_PATH }}
-          key: pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: pnpm-store-
+        uses: actions/configure-pages@v6
 
       - name: Install dependencies
         run: pnpm i
 
-      - name: Update `src/urls.ts`
-        run: |
-          sed -i \
-            -e 's/http:\/\/localhost:3333/https:\/\/connectfour.glubian.dev/' \
-            -e 's/wss:\/\/localhost:8080/wss:\/\/ws.connectfour.glubian.dev/' \
-            ./src/urls.ts
-
       - name: Build website
         run: pnpm run build-only
+        env:
+          VITE_BASE_URL: https://connectfour.glubian.dev
+          VITE_WS_SERVER_URL: wss://ws.connectfour.glubian.dev
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v2
+        uses: actions/deploy-pages@v4

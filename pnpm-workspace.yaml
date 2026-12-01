@@ -1,0 +1,11 @@
+blockExoticSubdeps: true
+minimumReleaseAge: 10080
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - 'chokidar@4.0.3'
+  - 'volar-service-pug@0.0.71'
+  - 'vite@4.5.1'
+updateNotifier: false
+allowBuilds:
+  esbuild: true
