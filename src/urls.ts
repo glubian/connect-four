@@ -1,8 +1,8 @@
 /** Used to create invite links. */
-export const BASE_URL = "http://localhost:3333";
+export const BASE_URL = import.meta.env.VITE_BASE_URL ||  "http://localhost:3333";
 
 /** WebSocket server URL. */
-export const WS_SERVER_URL = "wss://localhost:8080";
+export const WS_SERVER_URL = import.meta.env.VITE_WS_SERVER_URL || "wss://localhost:8080";
 
 /** Invite link lobby parameter. */
 export const URL_LOBBY_PARAMETER = "lobby";
